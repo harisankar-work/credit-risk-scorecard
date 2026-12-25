@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "purpose_ecl",
   "position": {
-    "x": 860,
-    "y": 432,
-    "z": 14000,
-    "height": 244,
-    "width": 404,
-    "tabOrder": 14000
+    "x": 208,
+    "y": 434,
+    "z": 19000,
+    "height": 242,
+    "width": 640,
+    "tabOrder": 19000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -103,7 +103,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -140,27 +140,6 @@
                       "Value": "'#E3E7EC'"
                     }
                   }
-                }
-              }
-            },
-            "preferredCategoryWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            },
-            "innerPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "25L"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "35L"
                 }
               }
             }
@@ -358,7 +337,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE5'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }
@@ -407,7 +404,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F2937'"
+                      "Value": "'#14365C'"
                     }
                   }
                 }
@@ -450,7 +447,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart of lifetime expected loss by loan purpose'"
+                  "Value": "'Column chart of lifetime expected loss by loan purpose'"
                 }
               }
             }

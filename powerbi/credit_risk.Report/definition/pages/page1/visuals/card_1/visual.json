@@ -4,10 +4,10 @@
   "position": {
     "x": 492,
     "y": 72,
-    "z": 7000,
+    "z": 12000,
     "height": 96,
     "width": 184,
-    "tabOrder": 7000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "fact_portfolio"
                     }
                   },
-                  "Property": "Number of loans"
+                  "Property": "Loans (thousands)"
                 }
               },
-              "queryRef": "fact_portfolio.Number of loans",
-              "nativeQueryRef": "Number of loans"
+              "queryRef": "fact_portfolio.Loans (thousands)",
+              "nativeQueryRef": "Loans (thousands)"
             }
           ]
         }
@@ -137,7 +137,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE5'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }

@@ -1,0 +1,23 @@
+/// What-if input: funding and running costs over the life of a loan, as a share of the amount lent.
+table Cost
+	lineageTag: c1d7fdf1-3144-5f7e-9d62-2f1a960059b8
+
+	column Cost
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 17bf2f37-ca8d-54fb-9e05-bcafaf88a207
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cost]
+
+	column 'Assumed cost' = FORMAT ( Cost[Cost], "0.0%" )
+		dataType: string
+		lineageTag: 28d3b372-0ebe-58e2-86f2-bdbfe702381d
+		summarizeBy: none
+		sortByColumn: Cost
+
+	partition Cost = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "Cost", [Value] / 200 )
+

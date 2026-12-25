@@ -81,6 +81,10 @@ table fact_portfolio
 	measure 'Title Calibration' = "Predicted " & FORMAT ( [Average PD], "0.0%" ) & " against " & FORMAT ( [Default Rate], "0.0%" ) & " actual default"
 		lineageTag: beb0676b-caea-55cc-ac10-44b8f99ba78a
 
+	measure 'Loans (thousands)' = [Number of loans] / 1000
+		formatString: 0.0"K"
+		lineageTag: f382d406-dc78-5d88-b977-4600b71e6067
+
 	column quarter_key
 		dataType: string
 		isHidden

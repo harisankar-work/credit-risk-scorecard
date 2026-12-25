@@ -4,10 +4,10 @@
   "position": {
     "x": 1080,
     "y": 72,
-    "z": 9000,
+    "z": 15000,
     "height": 96,
     "width": 184,
-    "tabOrder": 9000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "card",
@@ -137,7 +137,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE5'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }
@@ -170,7 +188,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Declined loans still earned'"
+                  "Value": "'Declined loans earned, before costs'"
                 }
               }
             },

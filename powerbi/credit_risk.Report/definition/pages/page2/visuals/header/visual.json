@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "header",
   "position": {
-    "x": 16,
+    "x": 10,
     "y": 0,
-    "z": 1000,
-    "height": 72,
-    "width": 1248,
-    "tabOrder": 1000
+    "z": 2000,
+    "height": 62,
+    "width": 850,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Can we trust the model?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "18pt",
-                      "color": "#1F2937",
+                      "fontSize": "16pt",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -35,8 +35,8 @@
                     "value": "Tested on loans issued from July 2014 to September 2015. None were used to build it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#4B5563"
+                      "fontSize": "9pt",
+                      "color": "#D5DCE5"
                     }
                   }
                 ]
@@ -98,6 +98,24 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE5'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }

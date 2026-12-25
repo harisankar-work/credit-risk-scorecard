@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "Bash(python -m ruff *)",
+      "Bash(python -m src.run *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "PowerShell(python -m pytest *)",
+      "PowerShell(python -m ruff *)",
+      "PowerShell(python -m src.run *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(pip install *)",
+      "Bash(python -m pip install *)",
+      "PowerShell(git push *)",
+      "PowerShell(pip install *)",
+      "PowerShell(python -m pip install *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./data/raw/**)",
+      "Edit(./data/raw/**)"
+    ]
+  }
+}

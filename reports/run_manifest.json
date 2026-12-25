@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-25T11:02:49+00:00",
+  "git_commit": null,
+  "config_hash": "695c0588978b63f3ab0741564d22cd8b45c3132f094305650325e8adff82e2b8",
+  "data_source": "real",
+  "stage": "ingest",
+  "status": "not_built",
+  "row_counts": {}
+}

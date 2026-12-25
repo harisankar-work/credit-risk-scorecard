@@ -1,0 +1,101 @@
+seed: 42
+
+paths:
+  raw_file: data/raw/accepted_2007_to_2018Q4.csv.gz
+  database: data/interim/risk.duckdb
+  processed: data/processed
+  models: models
+  reports: reports
+
+duckdb:
+  memory_limit: 8GB
+  threads: 4
+
+population:
+  term_months: 36
+  issue_from: 2012-01-01
+  issue_to: 2015-09-01
+  max_unresolved_share: 0.01
+  min_months_after_maturity: 5
+
+splits:
+  train: [2012-01-01, 2013-12-01]
+  tune: [2014-01-01, 2014-06-01]
+  oot: [2014-07-01, 2015-09-01]
+
+features:
+  numeric:
+    - loan_amnt
+    - annual_inc
+    - fico_range_low
+    - dti
+    - revol_bal
+    - revol_util
+    - bc_util
+    - tot_cur_bal
+    - total_bc_limit
+    - open_acc
+    - total_acc
+    - mort_acc
+    - inq_last_6mths
+    - acc_open_past_24mths
+    - mths_since_recent_inq
+    - delinq_2yrs
+    - pub_rec
+    - mths_since_last_delinq
+    - percent_bc_gt_75
+    - loan_to_income
+    - credit_age_months
+  categorical:
+    - purpose
+    - emp_length
+    - home_ownership
+    - verification_status
+
+scorecard:
+  starting_groups: 20  # equal-sized groups before neighbours are merged
+  max_bins: 6
+  min_bin_share: 0.05
+  min_iv: 0.02
+  investigate_iv: 0.5
+  max_correlation: 0.7
+  base_score: 600
+  base_odds: 20
+  points_to_double_odds: 40
+
+xgboost:
+  max_trials: 20
+
+validation:
+  bootstrap_samples: 500
+  leakage_alarm_auc: 0.80
+  psi_watch: 0.10
+  psi_investigate: 0.25
+
+loss:
+  months_from_last_payment_to_default: 4
+  min_defaults_per_lgd_segment: 500
+  scenarios:  # illustrative assumptions, not regulatory values
+    base: {odds_multiplier: 1.0, lgd_add: 0.00, weight: 0.6}
+    mild: {odds_multiplier: 1.25, lgd_add: 0.05, weight: 0.3}
+    severe: {odds_multiplier: 1.75, lgd_add: 0.10, weight: 0.1}
+
+cutoff:
+  chosen_pd: null  # the owner sets this in M7, using tune only
+  random_draws: 200
+
+fixture:
+  base_loans: 5000  # synthetic loans that pass every population filter
+
+# Used only with --sample. Everything not listed here is the same as a real run.
+sample:
+  paths:
+    raw_file: sample/data/raw/synthetic_loans.csv
+    database: sample/data/interim/risk.duckdb
+    processed: sample/data/processed
+    models: sample/models
+    reports: sample/reports
+  loss:
+    min_defaults_per_lgd_segment: 30  # low, so 5,000 loans can exercise segment LGD
+  cutoff:
+    chosen_pd: 0.15  # demo only, so the sample run can finish. Not a recommendation

@@ -1,0 +1,42 @@
+table fact_vintage
+	lineageTag: 8cc3baa2-100d-5b00-aa28-36424f35f2fd
+
+	measure 'Vintage Default Rate' = DIVIDE ( SUM ( fact_vintage[cumulative_defaults] ), SUM ( fact_vintage[cohort_loans] ) )
+		formatString: 0.0%
+		lineageTag: b16b2f25-233e-5975-bd01-bde735c73538
+
+	column quarter_key
+		dataType: string
+		isHidden
+		lineageTag: 7b1f1759-be57-5507-91f4-f18dd1baa458
+		summarizeBy: none
+		sourceColumn: quarter_key
+
+	column months_on_book
+		dataType: int64
+		lineageTag: a6044f18-9872-5c71-a767-dd975cbad5e6
+		summarizeBy: none
+		sourceColumn: months_on_book
+
+	column cohort_loans
+		dataType: int64
+		lineageTag: 03d792e1-39df-5739-ad4b-4e36f5c505e6
+		summarizeBy: none
+		sourceColumn: cohort_loans
+
+	column cumulative_defaults
+		dataType: int64
+		lineageTag: 859a6652-7921-5fef-92c5-211ada0c4d39
+		summarizeBy: none
+		sourceColumn: cumulative_defaults
+
+	partition fact_vintage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_vintage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"quarter_key", type text}, {"months_on_book", Int64.Type}, {"cohort_loans", Int64.Type}, {"cumulative_defaults", Int64.Type}}, "en-US")
+				in
+				    Typed
+

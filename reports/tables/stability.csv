@@ -1,0 +1,12 @@
+item,psi,reading
+Score,0.015442496692275645,stable
+fico_range_low,0.02648968416853544,stable
+annual_inc,0.003416526234983077,stable
+tot_cur_bal,0.011756296789647902,stable
+total_bc_limit,0.008096822369652106,stable
+dti,0.026193542430046762,stable
+loan_to_income,0.005341104359625986,stable
+acc_open_past_24mths,0.051549518055919945,stable
+home_ownership,0.00856263725731601,stable
+percent_bc_gt_75,0.03931796544821836,stable
+mths_since_recent_inq,0.005859072941661234,stable

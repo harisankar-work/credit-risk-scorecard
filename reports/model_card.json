@@ -1,0 +1,34 @@
+{
+  "version": "scorecard-d4cfebb1",
+  "model_fingerprint": "d4cfebb14f5d0213c752db6deae2f221e66955d99081b5009a2edebaadd8db7e",
+  "config_hash": "ecb1e76d05afc60d33077e6f803fee666fed7f7e42f012d809b1a68af2470f55",
+  "data_source": "real",
+  "trained_on": [
+    "2012-09-01",
+    "2013-12-01"
+  ],
+  "calibrated_on": [
+    "2014-01-01",
+    "2014-06-01"
+  ],
+  "train_loans": 120683,
+  "tune_loans": 71955,
+  "train_default_rate": 0.12435057133150486,
+  "tune_default_rate": 0.13223542491835175,
+  "features": [
+    "fico_range_low",
+    "annual_inc",
+    "tot_cur_bal",
+    "total_bc_limit",
+    "dti",
+    "loan_to_income",
+    "acc_open_past_24mths",
+    "home_ownership",
+    "percent_bc_gt_75",
+    "mths_since_recent_inq"
+  ],
+  "calibration": {
+    "shift": -0.0455138285775848,
+    "slope": 0.9599535645799885
+  }
+}

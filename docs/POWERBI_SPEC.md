@@ -1,6 +1,6 @@
 # Power BI specification
 
-Claude Code exports the tables to `reports/powerbi/` as CSV. The owner builds the report in Power BI Desktop and saves it in `powerbi/`.
+The export stage writes the tables to `reports/powerbi/` as CSV. The report is in `powerbi/`.
 
 ## Tables
 
@@ -11,7 +11,7 @@ Claude Code exports the tables to `reports/powerbi/` as CSV. The owner builds th
 | `dim_purpose` | Loan purpose | purpose_key, purpose_label |
 | `fact_portfolio` | Quarter, band, purpose | loans, funded_amount, defaults, sum_pd, realised_loss, ecl_12m_base, ecl_life_base, ecl_life_mild, ecl_life_severe, ecl_life_weighted |
 | `fact_vintage` | Quarter, months on book | cohort_loans, cumulative_defaults |
-| `fact_cutoff` | Split, cut-off | cutoff_pd, approval_rate, default_rate, realised_loss, net_return, random_loss |
+| `fact_cutoff` | Split, cut-off | cutoff_pd, approval_rate, default_rate, realised_loss, net_return, random_loss, loss_reduction, random_loss_reduction, return_change, declined_return |
 | `fact_metrics` | Split, model, metric | value, ci_low, ci_high |
 
 Join each dimension to its facts with one-to-many, single-direction relationships. Leave `fact_cutoff` and `fact_metrics` unconnected. Export counts and sums, not averages, so totals stay correct when filtered.
@@ -21,13 +21,13 @@ Export `fact_portfolio` for tune and OOT only. Combine any cell with fewer than 
 ## Measures
 
 ```DAX
-Loans = SUM ( fact_portfolio[loans] )
+Number of loans = SUM ( fact_portfolio[loans] )
 
 Funded Amount = SUM ( fact_portfolio[funded_amount] )
 
-Default Rate = DIVIDE ( SUM ( fact_portfolio[defaults] ), [Loans] )
+Default Rate = DIVIDE ( SUM ( fact_portfolio[defaults] ), [Number of loans] )
 
-Average PD = DIVIDE ( SUM ( fact_portfolio[sum_pd] ), [Loans] )
+Average PD = DIVIDE ( SUM ( fact_portfolio[sum_pd] ), [Number of loans] )
 
 Calibration Gap = [Average PD] - [Default Rate]
 

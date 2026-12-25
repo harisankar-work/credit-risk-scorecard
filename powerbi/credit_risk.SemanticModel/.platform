@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "credit_risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fb40a943-95a0-57fd-acaf-1d1d2ebcd955"
+  }
+}

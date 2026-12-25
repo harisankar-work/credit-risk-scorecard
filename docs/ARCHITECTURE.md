@@ -31,9 +31,8 @@ flowchart LR
 
 ```
 credit-risk-scorecard/
-├── CLAUDE.md  README.md  PROGRESS.md  START_HERE.md
+├── README.md  PROGRESS.md
 ├── requirements.txt  pyproject.toml  .gitignore
-├── .claude/          settings, milestone skill, validator agent
 ├── config/project.yaml
 ├── data/             ignored by git
 │   ├── raw/          original download, never edited
@@ -50,12 +49,16 @@ credit-risk-scorecard/
 │   ├── config.py     load and validate config
 │   ├── db.py         connection, run SQL files
 │   ├── ingest.py     load, population, data checks
+│   ├── vintage.py    default curves, timing, grade table, charts
 │   ├── fixture.py    synthetic loans
 │   ├── features.py   allow-list, split loading
 │   ├── binning.py    WoE bins for one feature
-│   ├── scorecard.py  logistic model, points
+│   ├── scorecard.py  logistic model, feature selection, points
 │   ├── benchmarks.py grade-only and XGBoost
 │   ├── metrics.py    AUC, KS, Gini, PSI, calibration, bootstrap
+│   ├── train.py      fit, calibrate and freeze
+│   ├── validate.py   tests on later loans
+│   ├── charts.py     shared chart style
 │   ├── loss.py       LGD, EAD, timing curve, ECL, scenarios
 │   ├── cutoff.py     approval and loss trade-off
 │   └── export.py     Power BI tables
@@ -74,9 +77,12 @@ credit-risk-scorecard/
 |---|---|---|---|
 | `db` | SQL file, config | DuckDB tables | Hold business logic in Python strings |
 | `ingest` | Raw file, config | `stg_loans`, `int_population`, quality reports | Delete odd values, or carry on after a stop rule breaks |
+| `vintage` | `int_population` | Curves by issue quarter, train timing curve, grade table | Read out-of-time loans |
 | `features` | Split name | X, y, IDs | Return OOT unless `allow_oot=True` is passed |
 | `binning` | One train feature, y | Bins, WoE, IV | Change its bins when scoring |
 | `scorecard` | Train X, y | Bins, model, points table | See tune or OOT when fitting |
+| `train` | Train and tune | Frozen model, model card | Change the model once OOT has been opened |
+| `validate` | Frozen models, OOT | Results, stability, sensitivity | Save a refitted model |
 | `metrics` | y, PD | Dictionaries or tables | Read files or fit anything |
 | `loss` | PD, loan terms, LGD, timing | ECL per loan and segment | Use realised OOT outcomes as inputs |
 | `cutoff` | PD, outcomes | Trade-off table | Choose the cut-off on OOT |
@@ -90,6 +96,7 @@ Only the validate, ECL, cut-off and export stages may pass `allow_oot=True`, and
 |---|---|
 | `stg_loans` | Loan ID in the source file, all statuses |
 | `int_population` | Loan that passes every filter |
+| `int_vintage` | Loan issued before the out-of-time period, with estimated default month |
 | `mart_model` | Loan, with features, target and split |
 | `mart_outcomes` | Loan, with payments, recoveries, realised EAD and default month |
 

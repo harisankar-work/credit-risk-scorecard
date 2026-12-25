@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_quarter","dim_band","dim_purpose","fact_portfolio","fact_vintage","fact_cutoff","fact_metrics","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_quarter
+ref table dim_band
+ref table dim_purpose
+ref table fact_portfolio
+ref table fact_vintage
+ref table fact_cutoff
+ref table fact_metrics
+
+ref cultureInfo en-US
+

@@ -28,7 +28,7 @@ quality:  # values beyond these are reported for review, never deleted
   max_default_rate_change: 0.03  # between issue months
 
 splits:
-  train: [2012-01-01, 2013-12-01]
+  train: [2012-09-01, 2013-12-01]  # earlier loans lack several credit bureau fields
   tune: [2014-01-01, 2014-06-01]
   oot: [2014-07-01, 2015-09-01]
 
@@ -68,30 +68,55 @@ scorecard:
   min_iv: 0.02
   investigate_iv: 0.5
   max_correlation: 0.7
+  min_features: 8
+  max_features: 12
+  auc_tolerance: 0.001  # prefer fewer features when tune AUC is this close to the best
+  l2_alpha: 1.0  # scikit-learn's default strength
   base_score: 600
   base_odds: 20
   points_to_double_odds: 40
 
 xgboost:
   max_trials: 20
+  max_trees: 1000
+  early_stopping: 30
+  grid:  # every combination is tried and scored on tune
+    max_depth: [2, 3, 4]
+    learning_rate: [0.05, 0.1]
+    min_child_weight: [1, 50]
+    subsample: [0.8]
+    colsample_bytree: [0.8]
 
 validation:
   bootstrap_samples: 500
   leakage_alarm_auc: 0.80
   psi_watch: 0.10
   psi_investigate: 0.25
+  income_bands: [40000, 60000, 80000, 120000]
+  target_shuffles: 40
+  income_shock: 0.9  # sensitivity test: income falls to 90%
+  score_bands: 5     # equal numbers of train loans
 
 loss:
   months_from_last_payment_to_default: 4
   min_defaults_per_lgd_segment: 500
+  size_bands: [5000, 10000, 15000, 20000]
+  min_lgd_gain: 0.01  # segments must cut the tune error by at least 1%
   scenarios:  # illustrative assumptions, not regulatory values
     base: {odds_multiplier: 1.0, lgd_add: 0.00, weight: 0.6}
     mild: {odds_multiplier: 1.25, lgd_add: 0.05, weight: 0.3}
     severe: {odds_multiplier: 1.75, lgd_add: 0.10, weight: 0.1}
 
 cutoff:
-  chosen_pd: null  # the owner sets this in M7, using tune only
+  chosen_pd: 0.22  # provisional, set from tune only. The owner should confirm it
   random_draws: 200
+  lowest_pd: 0.05
+  highest_pd: 0.35
+  step: 0.01
+  alternative_gap: 0.03  # also report the cut-offs this far either side
+
+export:
+  min_cell_loans: 20  # smaller Power BI cells join the "other" purpose
 
 fixture:
   base_loans: 5000  # synthetic loans that pass every population filter

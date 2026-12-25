@@ -1,0 +1,242 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_purpose.purpose_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_purpose",
+			          "ConceptualProperty": "purpose_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Purpose": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_portfolio.number_of_loans": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_portfolio",
+			          "ConceptualProperty": "Number of loans"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Loans": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_portfolio.average_pd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_portfolio",
+			          "ConceptualProperty": "Average PD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Predicted": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_portfolio.default_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_portfolio",
+			          "ConceptualProperty": "Default Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Actual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrics.model": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrics",
+			          "ConceptualProperty": "model"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrics.auc_low": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrics",
+			          "ConceptualProperty": "AUC low"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "95% low": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_metrics.auc_high": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_metrics",
+			          "ConceptualProperty": "AUC high"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "95% high": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_cutoff.default_rate_of_approved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_cutoff",
+			          "ConceptualProperty": "Default rate of approved"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Defaults": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_cutoff.avoided_at_random": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_cutoff",
+			          "ConceptualProperty": "Avoided at random"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "At random": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_cutoff.change_in_return": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_cutoff",
+			          "ConceptualProperty": "Change in return"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Return": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_cutoff.declined_loans_earned": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_cutoff",
+			          "ConceptualProperty": "Declined loans earned"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Declined earned": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

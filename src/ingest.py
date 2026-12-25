@@ -3,7 +3,7 @@
 import duckdb
 
 from src.config import Config
-from src.db import StopRule, connect, run_sql
+from src.db import StopRule, connect, run_sql, write_reports
 
 # Raw source columns the project needs, grouped as in docs/DATA_SPEC.md.
 RAW_COLUMNS = [
@@ -49,11 +49,7 @@ def ingest(cfg: Config) -> dict:
         for name in ("01_staging.sql", "02_population.sql", "05_data_quality.sql"):
             run_sql(con, name, variables)
 
-        folder = cfg.path("reports") / "tables"
-        folder.mkdir(parents=True, exist_ok=True)
-        for table, file in REPORTS.items():
-            rows = con.execute(f"SELECT * FROM {table}").df()
-            rows.to_csv(folder / file, index=False, lineterminator="\n")
+        write_reports(con, cfg, REPORTS)
 
         waterfall = con.execute(
             "SELECT step, rows_removed, rows_left FROM rpt_waterfall"
@@ -64,7 +60,8 @@ def ingest(cfg: Config) -> dict:
     # The reports are written first, so there is evidence to look at when a rule stops the run.
     if broken:
         found = "; ".join(f"{name}: {value}" for name, value in broken)
-        raise StopRule(f"{found}. See {folder / REPORTS['rpt_data_quality']}")
+        file = cfg.path("reports") / "tables" / REPORTS["rpt_data_quality"]
+        raise StopRule(f"{found}. See {file}")
     return {
         "rows_in": waterfall[0][2],
         "removed_by_step": {str(step): int(removed) for step, removed, _ in waterfall[1:]},

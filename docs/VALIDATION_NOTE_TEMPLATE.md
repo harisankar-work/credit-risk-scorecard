@@ -4,7 +4,7 @@ Maximum three pages. Replace every `TBD` with a number from `reports/`, and name
 
 **Model version:** TBD · **Date:** TBD · **Prepared by:** TBD
 
-**Independence:** the same person built and reviewed this model, with an AI assistant. A lender would need a separate validation team.
+**Independence:** the same person built and reviewed this model. A lender would need a separate validation team.
 
 ## 1. Conclusion
 

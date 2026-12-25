@@ -1,0 +1,46 @@
+table dim_band
+	lineageTag: 0a31bf6e-e160-5a38-8b97-53341e03a3dc
+
+	column band_key
+		dataType: int64
+		isHidden
+		lineageTag: c5e3bb8a-6997-59e8-8177-64a67b9df0f8
+		summarizeBy: none
+		sourceColumn: band_key
+
+	column band_label
+		dataType: string
+		lineageTag: 0f34b85a-39f8-5d1c-9863-faa07aee1e24
+		summarizeBy: none
+		sourceColumn: band_label
+		sortByColumn: sort_order
+
+	column min_score
+		dataType: double
+		lineageTag: 91e596ce-4bfc-5218-84df-9c4ac8dc7a13
+		summarizeBy: none
+		sourceColumn: min_score
+
+	column max_score
+		dataType: double
+		lineageTag: ec5ef7ee-3ea6-5e95-8531-786d349b6fda
+		summarizeBy: none
+		sourceColumn: max_score
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: db73dcc7-4ae2-50f9-95a1-1301c5fdbc8d
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition dim_band = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_band.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"band_key", Int64.Type}, {"band_label", type text}, {"min_score", type number}, {"max_score", type number}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

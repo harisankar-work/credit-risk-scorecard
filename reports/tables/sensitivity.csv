@@ -1,0 +1,11 @@
+test,measure,value
+Champion,OOT AUC,0.6633575643051548
+Without fico_range_low,OOT AUC,0.6556890739716663
+Refit on the last train year,OOT AUC,0.6627104348917093
+Refit on the last train year,Coefficients with the wrong sign,0.0
+Income lower by 10%,Average PD before,0.13517041373779443
+Income lower by 10%,Average PD after,0.1436981138783879
+Income lower by 10%,Share of loans whose PD rises,0.6467968782897969
+Shuffled train target,Average OOT AUC,0.5062589196790949
+Shuffled train target,Lowest OOT AUC,0.3782248527757986
+Shuffled train target,Highest OOT AUC,0.6240687031519522

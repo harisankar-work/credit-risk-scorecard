@@ -1,0 +1,50 @@
+table dim_quarter
+	lineageTag: 4825268b-d4d2-5acb-b986-5bba6b3cb008
+
+	column quarter_key
+		dataType: string
+		isHidden
+		lineageTag: 7f2afb73-6f73-50d2-a0e6-b00a5f124553
+		summarizeBy: none
+		sourceColumn: quarter_key
+
+	column quarter_label
+		dataType: string
+		lineageTag: 9d510337-e696-5fa8-b971-b7e727fcf88b
+		summarizeBy: none
+		sourceColumn: quarter_label
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: c5a56b02-6b1c-5ba2-959e-5a1baaca7033
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column split
+		dataType: string
+		lineageTag: fbe7e7cc-bf08-5ecc-8d5e-428eec992076
+		summarizeBy: none
+		sourceColumn: split
+
+	column Period = SWITCH ( dim_quarter[split], "oot", "Later loans (test)", "tune", "Early 2014 (tuning)", "Training" )
+		dataType: string
+		lineageTag: 19217339-efdf-51a1-b57e-02b0f4578956
+		summarizeBy: none
+
+	column 'Issue year' = LEFT ( dim_quarter[quarter_key], 4 )
+		dataType: string
+		lineageTag: 07a470d0-3421-5f58-b081-41ebdbf87663
+		summarizeBy: none
+
+	partition dim_quarter = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_quarter.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"quarter_key", type text}, {"quarter_label", type text}, {"sort_order", Int64.Type}, {"split", type text}}, "en-US")
+				in
+				    Typed
+

@@ -16,7 +16,7 @@ def edit(project, change):
 def test_project_config_loads():
     cfg = load_config()
     assert cfg["population"]["term_months"] == 36
-    assert cfg["cutoff"]["chosen_pd"] is None
+    assert cfg["cutoff"]["chosen_pd"] == 0.22
     assert cfg.data_source == "real"
 
 
@@ -70,7 +70,7 @@ def test_missing_config_file_fails(tmp_path):
 def test_sample_overrides_apply_only_in_sample_mode():
     real, sample = load_config(), load_config(sample=True)
     assert real["loss"]["min_defaults_per_lgd_segment"] == 500
-    assert real["cutoff"]["chosen_pd"] is None
+    assert real["cutoff"]["chosen_pd"] == 0.22
     assert sample["loss"]["min_defaults_per_lgd_segment"] == 30
     assert sample["cutoff"]["chosen_pd"] == 0.15
     assert sample["splits"] == real["splits"]

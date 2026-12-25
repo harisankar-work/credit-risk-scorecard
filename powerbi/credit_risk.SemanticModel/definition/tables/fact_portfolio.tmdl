@@ -1,0 +1,174 @@
+table fact_portfolio
+	lineageTag: 0577384d-fb2b-5b8d-bb25-bf764fb6d35b
+
+	measure 'Number of loans' = SUM ( fact_portfolio[loans] )
+		formatString: #,0
+		lineageTag: 577db657-6c9d-5013-9192-5a404262dfa5
+
+	measure 'Funded Amount' = SUM ( fact_portfolio[funded_amount] )
+		formatString: \$#,0
+		lineageTag: b9705013-9fd9-5a2d-828a-a9179c1ea39d
+
+	measure 'Default Rate' = DIVIDE ( SUM ( fact_portfolio[defaults] ), [Number of loans] )
+		formatString: 0.0%
+		lineageTag: ed4eb39a-3b75-5497-b3f9-eff4963aeff0
+
+	measure 'Average PD' = DIVIDE ( SUM ( fact_portfolio[sum_pd] ), [Number of loans] )
+		formatString: 0.0%
+		lineageTag: 091fe246-9a54-5066-8e3b-dac598db6641
+
+	measure 'Calibration Gap' = [Average PD] - [Default Rate]
+		formatString: 0.0%
+		lineageTag: d502587d-4025-50c6-b235-4cf363fba330
+
+	measure 'Lifetime ECL' = SUM ( fact_portfolio[ecl_life_base] )
+		formatString: \$#,0
+		lineageTag: d5f3119a-6125-5256-9937-a5fa2a22687c
+
+	measure 'ECL (millions)' = [Lifetime ECL] / 1000000
+		formatString: \$#,0.0"M"
+		lineageTag: 415aa3a3-68e1-5fc8-a1d8-9f7be45b083a
+
+	measure 'ECL Coverage' = DIVIDE ( [Lifetime ECL], [Funded Amount] )
+		formatString: 0.00%
+		lineageTag: 26ecf7f2-d9c3-58b6-834b-1ea960f57e47
+
+	measure 'Severe Stress Uplift' = DIVIDE ( SUM ( fact_portfolio[ecl_life_severe] ) - [Lifetime ECL], [Lifetime ECL] )
+		formatString: +0%
+		lineageTag: 801994c9-832a-5544-9172-bd565cb2cf6e
+
+	measure 'Realised Loss' = SUM ( fact_portfolio[realised_loss] )
+		formatString: \$#,0
+		lineageTag: 76306159-6186-50ef-ba56-04767ed73162
+
+	measure 'Realised Loss Rate' = DIVIDE ( [Realised Loss], [Funded Amount] )
+		formatString: 0.00%
+		lineageTag: 85aa5ce7-aae8-5f79-8c05-0127f1213871
+
+	measure 'Gap (points)' = 100 * [Calibration Gap]
+		formatString: +0.0;-0.0;0.0
+		lineageTag: bad63932-d4d4-5a2a-9210-b44157ac2d70
+
+	measure 'Share of expected loss' = DIVIDE ( [Lifetime ECL], CALCULATE ( [Lifetime ECL], ALLSELECTED ( dim_band ) ) )
+		formatString: 0%
+		lineageTag: 1384cc19-c628-5ed4-b69c-51c97e0d902d
+
+	measure 'Share of lending' = DIVIDE ( [Funded Amount], CALCULATE ( [Funded Amount], ALLSELECTED ( dim_band ) ) )
+		formatString: 0%
+		lineageTag: e4afb55b-f643-5276-a8bf-2455b49859aa
+
+	measure 'Gap Colour' = IF ( [Gap (points)] < -2, "#B42318", "#4B5563" )
+		lineageTag: ef224870-473a-5adc-a1eb-0ab971a6e155
+
+	measure 'Quarter Gap Colour' = IF ( ABS ( [Gap (points)] ) > 1, "#B42318", "#8A94A3" )
+		lineageTag: e5ea14b2-16bc-56aa-9e3d-4a6718a9fabe
+
+	measure 'Title Default' = "Default rate (predicted " & FORMAT ( [Average PD], "0.0%" ) & ")"
+		lineageTag: 8cb1d7fb-43ce-5073-8e0f-f3adfaa5a05b
+
+	measure 'Title ECL' = "Lifetime ECL (actual loss " & FORMAT ( [Realised Loss] / 1000000, "$#,0.0" ) & "M)"
+		lineageTag: 9b77d8ac-ceb4-59ad-b112-20711a930216
+
+	measure 'Title Coverage' = "ECL / amount lent (actual " & FORMAT ( [Realised Loss Rate], "0.00%" ) & ")"
+		lineageTag: df08a109-0a73-5cd5-8251-ed708854939e
+
+	measure 'Title Bands' = "Default rises from " & FORMAT ( CALCULATE ( [Default Rate], dim_band[band_key] = 5 ), "0%" ) & " in the safest band to " & FORMAT ( CALCULATE ( [Default Rate], dim_band[band_key] = 1 ), "0%" ) & " in the riskiest"
+		lineageTag: a2103ae3-788e-5923-8f08-ab682c9cb4bb
+
+	measure 'Title Concentration' = "The two riskiest bands hold " & FORMAT ( DIVIDE ( CALCULATE ( [Lifetime ECL], dim_band[band_key] <= 2 ), [Lifetime ECL] ), "0%" ) & " of expected loss but " & FORMAT ( DIVIDE ( CALCULATE ( [Funded Amount], dim_band[band_key] <= 2 ), [Funded Amount] ), "0%" ) & " of lending"
+		lineageTag: cead7b85-565b-5316-b075-dc72cb1a5beb
+
+	measure 'Title Calibration' = "Predicted " & FORMAT ( [Average PD], "0.0%" ) & " against " & FORMAT ( [Default Rate], "0.0%" ) & " actual default"
+		lineageTag: beb0676b-caea-55cc-ac10-44b8f99ba78a
+
+	column quarter_key
+		dataType: string
+		isHidden
+		lineageTag: 67d4e77b-03d1-568c-84a9-57cae4d0bbba
+		summarizeBy: none
+		sourceColumn: quarter_key
+
+	column band_key
+		dataType: int64
+		isHidden
+		lineageTag: 05acf6b6-b029-5d59-9584-e5d24bcff061
+		summarizeBy: none
+		sourceColumn: band_key
+
+	column purpose_key
+		dataType: string
+		isHidden
+		lineageTag: 807931d3-2e8a-5e3e-a7f9-eddc1ef8cefb
+		summarizeBy: none
+		sourceColumn: purpose_key
+
+	column loans
+		dataType: int64
+		lineageTag: ee0caae7-302c-5f93-866b-6cabfe4e2d1d
+		summarizeBy: none
+		sourceColumn: loans
+
+	column funded_amount
+		dataType: double
+		lineageTag: e67f2e7a-6f5f-5279-b847-418081ddd219
+		summarizeBy: none
+		sourceColumn: funded_amount
+
+	column defaults
+		dataType: int64
+		lineageTag: d37b056e-95ba-5edf-b4c2-ea0e5c00b171
+		summarizeBy: none
+		sourceColumn: defaults
+
+	column sum_pd
+		dataType: double
+		lineageTag: 83ed26bf-03b1-5a3a-9b73-a7138df1617d
+		summarizeBy: none
+		sourceColumn: sum_pd
+
+	column realised_loss
+		dataType: double
+		lineageTag: 3ebc882b-3257-5bcf-bd7f-cfb2e84a3d29
+		summarizeBy: none
+		sourceColumn: realised_loss
+
+	column ecl_12m_base
+		dataType: double
+		lineageTag: f3eb78be-a228-5f72-90d0-a0477fec2858
+		summarizeBy: none
+		sourceColumn: ecl_12m_base
+
+	column ecl_life_base
+		dataType: double
+		lineageTag: 555dc7d6-3837-543e-abea-469d315e76e7
+		summarizeBy: none
+		sourceColumn: ecl_life_base
+
+	column ecl_life_mild
+		dataType: double
+		lineageTag: 31310953-228a-59f4-aadd-41e1ac07f8d7
+		summarizeBy: none
+		sourceColumn: ecl_life_mild
+
+	column ecl_life_severe
+		dataType: double
+		lineageTag: fbc18450-2759-5a55-99ad-5f350a6eb170
+		summarizeBy: none
+		sourceColumn: ecl_life_severe
+
+	column ecl_life_weighted
+		dataType: double
+		lineageTag: b0c6ff46-1df3-5f5f-aa0e-d2913b8ce63e
+		summarizeBy: none
+		sourceColumn: ecl_life_weighted
+
+	partition fact_portfolio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_portfolio.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"quarter_key", type text}, {"band_key", Int64.Type}, {"purpose_key", type text}, {"loans", Int64.Type}, {"funded_amount", type number}, {"defaults", Int64.Type}, {"sum_pd", type number}, {"realised_loss", type number}, {"ecl_12m_base", type number}, {"ecl_life_base", type number}, {"ecl_life_mild", type number}, {"ecl_life_severe", type number}, {"ecl_life_weighted", type number}}, "en-US")
+				in
+				    Typed
+

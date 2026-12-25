@@ -1,9 +1,22 @@
 {
-  "time": "2026-12-25T11:02:49+00:00",
-  "git_commit": null,
-  "config_hash": "695c0588978b63f3ab0741564d22cd8b45c3132f094305650325e8adff82e2b8",
+  "time": "2026-12-25T11:24:01+00:00",
+  "git_commit": "f99a10939c91b7acbd0a97235c19468c51220f13",
+  "config_hash": "d2f52eb22c47a2b4351efb7f362c2326ccfc1c99a71070c3f8defda64e5454f0",
   "data_source": "real",
   "stage": "ingest",
-  "status": "not_built",
-  "row_counts": {}
+  "status": "ok",
+  "row_counts": {
+    "ingest": {
+      "rows_in": 2260701,
+      "removed_by_step": {
+        "1": 33,
+        "2": 650914,
+        "3": 69771,
+        "4": 1039158,
+        "5": 0,
+        "6": 6
+      },
+      "rows_out": 500819
+    }
+  }
 }

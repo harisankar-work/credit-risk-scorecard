@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 
 from src.config import PROJECT_ROOT, Config, ConfigError, load_config
+from src.db import StopRule
 from src.fixture import build_fixture
+from src.ingest import ingest
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -27,7 +29,7 @@ MILESTONES = {
 }
 # A milestone adds its stage here as name: function. The function takes the
 # config and returns row counts for the manifest.
-BUILT = {}
+BUILT = {"ingest": ingest}
 
 
 def _git_commit(root: Path) -> str | None:
@@ -93,6 +95,10 @@ def run(stage: str, sample: bool = False, root: Path = PROJECT_ROOT) -> int:
             return EXIT_NOT_BUILT
         try:
             row_counts[name] = BUILT[name](cfg)
+        except StopRule as reason:
+            print(f"Stage '{name}' stopped: {reason}", file=sys.stderr)
+            _write_manifest(cfg, name, "failed", row_counts)
+            return EXIT_FAILED
         except Exception:
             _write_manifest(cfg, name, "failed", row_counts)
             raise

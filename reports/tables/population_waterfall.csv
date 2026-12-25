@@ -1,0 +1,8 @@
+step,filter,rows_removed,rows_left
+0,Rows in the source file,0,2260701
+1,"Valid, unique loan ID",33,2260668
+2,Term is 36 months,650914,1609754
+3,Individual application,69771,1539983
+4,Issued inside the study window,1039158,500825
+5,Meets the credit policy,0,500825
+6,Final status is known,6,500819

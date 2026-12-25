@@ -10,23 +10,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import Config
-
-# Raw source columns the project needs, grouped as in docs/DATA_SPEC.md.
-RAW_COLUMNS = [
-    # Identity and population filters
-    "id", "issue_d", "term", "loan_status", "application_type",
-    # Allowed features, before the two derived ones are calculated
-    "loan_amnt", "purpose", "annual_inc", "emp_length", "home_ownership",
-    "verification_status", "fico_range_low", "dti", "revol_bal", "revol_util", "bc_util",
-    "tot_cur_bal", "total_bc_limit", "earliest_cr_line", "open_acc", "total_acc", "mort_acc",
-    "inq_last_6mths", "acc_open_past_24mths", "mths_since_recent_inq", "delinq_2yrs",
-    "pub_rec", "mths_since_last_delinq", "percent_bc_gt_75",
-    # Comparison only
-    "grade", "sub_grade", "int_rate", "installment",
-    # Outcomes, for loss work
-    "funded_amnt", "total_pymnt", "total_rec_prncp", "total_rec_int", "total_rec_late_fee",
-    "recoveries", "collection_recovery_fee", "last_pymnt_d",
-]  # fmt: skip
+from src.ingest import RAW_COLUMNS
 
 # Extra rows added to the base loans. Each loan here has exactly one oddity.
 PLANTED = {
@@ -102,34 +86,34 @@ def _features(
     )
 
     def with_blanks(values: np.ndarray, share: float) -> np.ndarray:
-        return np.where(rng.random(n) < share, "", values.astype(str)).astype(object)
+        return np.where(rng.random(n) < share, "", values.astype(float).astype(str)).astype(object)
 
     frame = pd.DataFrame(
         {
-            "loan_amnt": amount.astype(int).astype(str),
+            "loan_amnt": amount.astype(float).astype(str),
             "purpose": purpose,
-            "annual_inc": income.astype(int).astype(str),
+            "annual_inc": income.astype(float).astype(str),
             "emp_length": rng.choice(EMP_LENGTHS, n, p=[0.08, 0.07, 0.22, 0.24, 0.34, 0.05]),
             "home_ownership": rng.choice(["MORTGAGE", "RENT", "OWN"], n, p=[0.48, 0.42, 0.10]),
             "verification_status": rng.choice(
                 ["Verified", "Source Verified", "Not Verified"], n, p=[0.32, 0.34, 0.34]
             ),
-            "fico_range_low": fico.astype(str),
+            "fico_range_low": fico.astype(float).astype(str),
             "dti": [f"{value:.2f}" for value in dti],
-            "revol_bal": np.round(limit * revol_util / 100).astype(int).astype(str),
-            "revol_util": [f"{value:.1f}%" for value in revol_util],
+            "revol_bal": np.round(limit * revol_util / 100).astype(float).astype(str),
+            "revol_util": [f"{value:.1f}" for value in revol_util],
             "bc_util": with_blanks(np.round(bc_util, 1), 0.01),
-            "tot_cur_bal": np.round(rng.lognormal(11.2, 1.0, n)).astype(int).astype(str),
-            "total_bc_limit": limit.astype(int).astype(str),
+            "tot_cur_bal": np.round(rng.lognormal(11.2, 1.0, n)).astype(float).astype(str),
+            "total_bc_limit": limit.astype(float).astype(str),
             "earliest_cr_line": _month_text(issue - credit_age),
-            "open_acc": open_accounts.astype(str),
-            "total_acc": (open_accounts + rng.poisson(13, n)).astype(str),
-            "mort_acc": rng.poisson(1.7, n).astype(str),
-            "inq_last_6mths": inquiries.astype(str),
-            "acc_open_past_24mths": recent_accounts.astype(str),
+            "open_acc": open_accounts.astype(float).astype(str),
+            "total_acc": (open_accounts + rng.poisson(13, n)).astype(float).astype(str),
+            "mort_acc": rng.poisson(1.7, n).astype(float).astype(str),
+            "inq_last_6mths": inquiries.astype(float).astype(str),
+            "acc_open_past_24mths": recent_accounts.astype(float).astype(str),
             "mths_since_recent_inq": with_blanks(rng.integers(0, 25, n), 0.10),
-            "delinq_2yrs": rng.poisson(0.3, n).astype(str),
-            "pub_rec": rng.poisson(0.2, n).astype(str),
+            "delinq_2yrs": rng.poisson(0.3, n).astype(float).astype(str),
+            "pub_rec": rng.poisson(0.2, n).astype(float).astype(str),
             "mths_since_last_delinq": with_blanks(rng.integers(1, 84, n), 0.50),
             "percent_bc_gt_75": with_blanks(np.round(bc_util * rng.uniform(0.5, 1, n), 1), 0.01),
         }
@@ -192,7 +176,7 @@ def _outcomes(
             "loan_status": status,
             "application_type": np.where(group == "joint", "Joint App", "Individual"),
             "installment": money(instalment),
-            "funded_amnt": amount.astype(int).astype(str),
+            "funded_amnt": amount.astype(float).astype(str),
             "total_pymnt": money(total),
             "total_rec_prncp": money(principal),
             "total_rec_int": money(interest),
@@ -223,7 +207,7 @@ def build_fixture(cfg: Config, path: Path) -> dict:
     loans["issue_d"] = _month_text(issue)
     loans["grade"] = grade
     loans["sub_grade"] = [f"{g}{s % 5 + 1}" for g, s in zip(grade, sub_grade, strict=True)]
-    loans["int_rate"] = [f" {value:.2f}%" for value in rate]
+    loans["int_rate"] = [f"{value:.2f}" for value in rate]
 
     copies = rng.choice(np.flatnonzero(group == "base"), PLANTED["duplicate"], replace=False)
     loans = pd.concat([loans, loans.iloc[copies]], ignore_index=True)

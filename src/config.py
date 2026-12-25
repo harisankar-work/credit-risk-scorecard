@@ -29,6 +29,15 @@ SCHEMA = {
         "max_unresolved_share": NUMBER,
         "min_months_after_maturity": int,
     },
+    "quality": {
+        "payment_tolerance": NUMBER,
+        "min_payment_match": NUMBER,
+        "max_annual_inc": NUMBER,
+        "max_dti": NUMBER,
+        "max_utilisation": NUMBER,
+        "max_missing_change": NUMBER,
+        "max_default_rate_change": NUMBER,
+    },
     "splits": {"train": list, "tune": list, "oot": list},
     "features": {"numeric": list, "categorical": list},
     "scorecard": {

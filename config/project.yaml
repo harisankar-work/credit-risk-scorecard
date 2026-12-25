@@ -18,6 +18,15 @@ population:
   max_unresolved_share: 0.01
   min_months_after_maturity: 5
 
+quality:  # values beyond these are reported for review, never deleted
+  payment_tolerance: 1        # dollars
+  min_payment_match: 0.99     # share of loans whose payments add up
+  max_annual_inc: 1000000
+  max_dti: 100
+  max_utilisation: 100
+  max_missing_change: 0.10    # between issue quarters
+  max_default_rate_change: 0.03  # between issue months
+
 splits:
   train: [2012-01-01, 2013-12-01]
   tune: [2014-01-01, 2014-06-01]

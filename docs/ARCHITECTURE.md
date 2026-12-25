@@ -49,6 +49,7 @@ credit-risk-scorecard/
 │   ├── run.py        stage runner
 │   ├── config.py     load and validate config
 │   ├── db.py         connection, run SQL files
+│   ├── ingest.py     load, population, data checks
 │   ├── fixture.py    synthetic loans
 │   ├── features.py   allow-list, split loading
 │   ├── binning.py    WoE bins for one feature
@@ -72,6 +73,7 @@ credit-risk-scorecard/
 | Module | Takes | Returns | Must not |
 |---|---|---|---|
 | `db` | SQL file, config | DuckDB tables | Hold business logic in Python strings |
+| `ingest` | Raw file, config | `stg_loans`, `int_population`, quality reports | Delete odd values, or carry on after a stop rule breaks |
 | `features` | Split name | X, y, IDs | Return OOT unless `allow_oot=True` is passed |
 | `binning` | One train feature, y | Bins, WoE, IV | Change its bins when scoring |
 | `scorecard` | Train X, y | Bins, model, points table | See tune or OOT when fitting |

@@ -105,7 +105,10 @@ def test_text_formats(built):
     loans = built[2][lambda d: d["id"].str.isdigit()]
     assert loans["issue_d"].str.fullmatch(r"[A-Z][a-z]{2}-\d{4}").all()
     assert set(loans["term"]) == {" 36 months", " 60 months"}
-    assert loans["int_rate"].str.fullmatch(r" \d+\.\d{2}%").all()
+    assert loans["int_rate"].str.fullmatch(r"\d+\.\d{2}").all()
+    # The real file writes whole numbers as 3600.0
+    for name in ("loan_amnt", "annual_inc", "fico_range_low", "open_acc", "mort_acc"):
+        assert loans[name].str.fullmatch(r"\d+\.0").all()
     assert (loans["mths_since_last_delinq"] == "").mean() > 0.3
 
 
@@ -113,5 +116,5 @@ def test_risk_depends_on_the_features(built):
     loans = eligible(built[2])[0]
     default = loans["loan_status"].isin(["Charged Off", "Default"])
     assert 0.10 < default.mean() < 0.25
-    fico = loans["fico_range_low"].astype(int)
+    fico = loans["fico_range_low"].astype(float)
     assert default[fico < 680].mean() > default[fico > 720].mean() + 0.03

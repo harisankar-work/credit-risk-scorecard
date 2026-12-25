@@ -1,0 +1,22 @@
+check_name,value,rule,limit_value,status
+Waterfall minus loans in int_population,0.0,equal to,0.0,pass
+Repeated loan IDs in int_population,0.0,equal to,0.0,pass
+Months from last maturity to the snapshot,6.0,at least,5.0,pass
+Highest unresolved share in an issue month,0.00010657004316086748,at most,0.01,pass
+Rows without a valid loan ID,33.0,,,info
+Extra copies of a loan ID,0.0,,,info
+Repeated loan IDs whose copies differ,0.0,equal to,0.0,pass
+Values that could not be converted,0.0,equal to,0.0,pass
+Loans without an issue month,0.0,equal to,0.0,pass
+Share of loans whose payments add up,1.0,at least,0.99,pass
+Share of recovered loans that add up with recoveries counted separately,1.0,at least,0.99,pass
+Share of recovered loans that add up without counting recoveries,0.0,at most,0.01,pass
+Loans repaying more principal than was funded,0.0,equal to,0.0,pass
+Income of zero or less,0.0,equal to,0.0,pass
+Income above the review limit,70.0,equal to,0.0,review
+Debt-to-income below 0 or above the review limit,0.0,equal to,0.0,pass
+Revolving utilisation below 0 or above the review limit,1742.0,equal to,0.0,review
+Bankcard utilisation below 0 or above the review limit,8981.0,equal to,0.0,review
+Last payment dated before the loan was issued,0.0,equal to,0.0,pass
+Largest monthly change in default rate,0.015708292756728998,at most,0.03,pass
+Fields whose missing share jumps between quarters,8.0,equal to,0.0,review

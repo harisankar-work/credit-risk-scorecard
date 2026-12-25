@@ -88,6 +88,7 @@ def test_crashed_stage_is_recorded_and_raised(project, raw_file, monkeypatch):
     assert (manifest(project)["stage"], manifest(project)["status"]) == ("ingest", "failed")
 
 
+@pytest.mark.usefixtures("nothing_built")
 def test_failed_fixture_build_replaces_the_old_manifest(project, monkeypatch):
     runner.run("ingest", sample=True, root=project)
 
@@ -113,6 +114,7 @@ def test_command_line_reaches_the_runner(monkeypatch, argv, expected):
     assert runner.main(argv) == expected
 
 
+@pytest.mark.usefixtures("nothing_built")
 def test_manifest_records_the_git_commit(project, raw_file, monkeypatch):
     done = subprocess.CompletedProcess([], 0, stdout="abc123\n")
     monkeypatch.setattr(runner.subprocess, "run", lambda *args, **kwargs: done)
@@ -120,6 +122,7 @@ def test_manifest_records_the_git_commit(project, raw_file, monkeypatch):
     assert manifest(project)["git_commit"] == "abc123"
 
 
+@pytest.mark.usefixtures("nothing_built")
 def test_missing_git_is_not_an_error(project, raw_file, monkeypatch):
     def no_git(*args, **kwargs):
         raise FileNotFoundError("git")
@@ -127,3 +130,13 @@ def test_missing_git_is_not_an_error(project, raw_file, monkeypatch):
     monkeypatch.setattr(runner.subprocess, "run", no_git)
     runner.run("ingest", root=project)
     assert manifest(project)["git_commit"] is None
+
+
+def test_stop_rule_is_reported_without_a_crash(project, raw_file, capsys, monkeypatch):
+    def stop(cfg):
+        raise runner.StopRule("unresolved loans are too high")
+
+    monkeypatch.setattr(runner, "BUILT", {"ingest": stop})
+    assert runner.run("all", root=project) == runner.EXIT_FAILED
+    assert "Stage 'ingest' stopped: unresolved loans are too high" in capsys.readouterr().err
+    assert (manifest(project)["stage"], manifest(project)["status"]) == ("ingest", "failed")

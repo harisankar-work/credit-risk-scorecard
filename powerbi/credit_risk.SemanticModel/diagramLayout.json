@@ -98,6 +98,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1737.8792523532127,
+            "y": 174.79732140399807
+          },
+          "nodeIndex": "Cost",
+          "nodeLineageTag": "c1d7fdf1-3144-5f7e-9d62-2f1a960059b8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

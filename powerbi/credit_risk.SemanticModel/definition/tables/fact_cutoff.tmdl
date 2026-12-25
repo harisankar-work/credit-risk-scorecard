@@ -37,6 +37,21 @@ table fact_cutoff
 		formatString: 0%
 		lineageTag: 84998a17-66d6-5692-981f-d815e8f7ce29
 
+	measure 'Declining gain' =
+			VAR rate = SELECTEDVALUE ( Cost[Cost], 0.03 )
+			VAR kept = SELECTEDVALUE ( fact_cutoff[net_return] )
+			VAR given_up = DIVIDE ( kept, 1 + SELECTEDVALUE ( fact_cutoff[return_change] ) ) - kept
+			VAR declined_amount = DIVIDE ( given_up, SELECTEDVALUE ( fact_cutoff[declined_return] ) )
+			RETURN ( declined_amount * rate - given_up ) / 1000000
+		formatString: +\$0.0"M";-\$0.0"M"
+		lineageTag: 3b0a245b-b926-561d-9e72-993790924788
+
+	measure 'Title Gain' = "At " & FORMAT ( SELECTEDVALUE ( Cost[Cost], 0.03 ), "0.0%" ) & " cost, declining " & IF ( [Declining gain] > 0, "pays", "loses money" )
+		lineageTag: 280b1d5c-8799-5ff0-93cb-37a15273af90
+
+	measure 'Gain Colour' = IF ( [Declining gain] > 0, "#1F5FA8", "#B42318" )
+		lineageTag: 89fd4a26-07a1-5b73-b74e-d2e1f38733a3
+
 	column split
 		dataType: string
 		lineageTag: 8c674206-c785-5112-a64d-64fed6e3ceb6

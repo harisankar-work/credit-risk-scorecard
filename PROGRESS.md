@@ -1,6 +1,6 @@
 # Progress
 
-**Current milestone:** all built, waiting for the owner's review
+**Current milestone:** all milestones built
 **Out-of-time set opened:** yes, on 2026-12-25, after the model was frozen
 **Frozen model version:** scorecard-d4cfebb1
 
@@ -13,13 +13,11 @@
 | M4 PD scorecard | Done | Ten features, all with the expected sign. Points add up by hand for three invented applicants (`points_examples.csv`) |
 | M5 Validation | Done | AUC 0.663, level with the lender's grade and 0.009 behind its sub-grade (`model_metrics.csv`). Findings are in `VALIDATION_NOTE.md` |
 | M6 LGD, EAD, ECL | Done | The worked example is reproduced. Segments add up to the total. 87% of realised loss was predicted (`loss_backtest.csv`) |
-| M7 Cut-off | Provisional | 22% PD chosen on tune. **The owner should confirm it** (`CUTOFF_MEMO.md`) |
-| M8 Power BI | Done | Three pages in `powerbi/credit_risk.pbix`. The five headline numbers match `powerbi_reconciliation.csv` on screen |
-| M9 Write-up | Drafted | README, validation note and memo |
+| M7 Cut-off | Provisional | 22% PD chosen on tune. A judgement, explained in `CUTOFF_MEMO.md` |
+| M8 Power BI | Done | Three pages with a funding cost what-if, in `powerbi/credit_risk.pbix`. The five headline numbers match `powerbi_reconciliation.csv` on screen |
+| M9 Write-up | Done | README, validation note and memo |
 
-## Next step
-
-The owner reviews the choices below, then the work can be committed.
+## Review
 
 A separate review was run after M7. It found no leakage and no formula errors. Its main finding, that the scorecard trails the lender's sub-grade, is now in every document. Not fixed: the freeze check still covers only the scorecard (finding 10 in `docs/VALIDATION_NOTE.md`).
 
@@ -29,10 +27,11 @@ A separate review was run after M7. It found no leakage and no formula errors. I
 2. Defaults build up fastest between about months 11 and 22, slow down after month 30, and almost stop after month 39.
 3. Between Q4 2013 and Q2 2014, default rates rose within each grade from A to D, and the lender also moved towards riskier grades. The share of A and B loans fell from 60% to 55%.
 
-## Open questions for the owner
+## Next steps
 
-- Is 22% the right cut-off? See `docs/CUTOFF_MEMO.md`.
-- Are you happy with train starting in September 2012? See `docs/DECISIONS.md`.
+- Recalibrate on more recent finished loans.
+- Add the rivals, LGD and cut-off to the freeze check.
+- Test whether combining the scorecard with the lender's rating beats either alone.
 
 ## Notes
 

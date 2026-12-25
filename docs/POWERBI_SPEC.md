@@ -55,7 +55,7 @@ Cards for loans, default rate, lifetime ECL and coverage. Default rate and ECL b
 Predicted against actual default rate by score band. AUC with intervals for the three models. Vintage curves. Calibration gap by quarter.
 
 **3. Decision: where should we draw the line?**
-Approval rate against realised loss, for the model and for random declines. A table of the chosen cut-off and two alternatives. One sentence stating the recommendation.
+Approval rate against realised loss, for the model and for random declines. A table of the chosen cut-off and two alternatives. A what-if input for funding and running costs, showing whether declining pays. One sentence stating the recommendation.
 
 ## Design
 

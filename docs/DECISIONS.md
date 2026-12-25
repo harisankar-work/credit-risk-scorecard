@@ -36,3 +36,4 @@ Add a row whenever work departs from a spec or a real choice is made. Newest at 
 | 2026-12-25 | Train was rerun once after OOT was opened | The first full run stopped at the cut-off. The scorecard's fingerprint is identical, but XGBoost, LGD and the cut-off aren't covered by it | Not disclosing it | M4 to M7 |
 | 2026-12-25 | The `Loans` measure is named `Number of loans` in Power BI | Power BI ignores capital letters, so it clashed with the `loans` column | Renaming the exported column | M8 |
 | 2026-12-25 | The dashboard is a Power BI project (`.pbip`), built from text files | Git can track the changes | Building it by hand | M8 |
+| 2026-12-25 | Dashboard has page buttons, dropdown filters and a funding cost what-if | The cut-off only pays when costs are higher than what the declined loans earn, so the reader needs to test that | A cut-off picker alone | M8 |

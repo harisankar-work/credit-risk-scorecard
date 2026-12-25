@@ -3,11 +3,11 @@
   "name": "note",
   "position": {
     "x": 16,
-    "y": 214,
-    "z": 4000,
-    "height": 462,
+    "y": 382,
+    "z": 10000,
+    "height": 294,
     "width": 180,
-    "tabOrder": 4000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "How to read this",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#1F2937",
+                      "fontSize": "11pt",
+                      "color": "#14365C",
                       "fontWeight": "bold"
                     }
                   }
@@ -32,10 +32,22 @@
               {
                 "textRuns": [
                   {
-                    "value": "The cards and table use later loans, which played no part in choosing the cut-off.",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "4pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cost is your assumption: funding and running costs over a loan's life, as a share of the amount lent.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10pt",
                       "color": "#4B5563"
                     }
                   }
@@ -44,11 +56,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "The curve uses early 2014 loans, where the choice was made.",
+                    "value": " ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#4B5563"
+                      "fontSize": "4pt",
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -56,10 +68,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "The gap between the lines is what the model adds. The grey line is what simply lending less would achieve.",
+                    "value": "Cards and table use later loans. The curve uses early 2014, where the choice was made.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#4B5563"
                     }
                   }
@@ -121,7 +133,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5DCE5'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }

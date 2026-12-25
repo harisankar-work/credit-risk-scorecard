@@ -2,5 +2,3 @@
 expression DataFolder = "C:\dev\credit-risk-scorecard\reports\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 47880d0b-c427-511b-8682-0b0c2aba06da
 
-	annotation PBI_ResultType = Text
-

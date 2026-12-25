@@ -8,8 +8,6 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["dim_quarter","dim_band","dim_purpose","fact_portfolio","fact_vintage","fact_cutoff","fact_metrics","DataFolder"]
-
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table dim_quarter
@@ -19,6 +17,7 @@ ref table fact_portfolio
 ref table fact_vintage
 ref table fact_cutoff
 ref table fact_metrics
+ref table Cost
 
 ref cultureInfo en-US
 

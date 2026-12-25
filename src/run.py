@@ -8,9 +8,16 @@ import sys
 from pathlib import Path
 
 from src.config import PROJECT_ROOT, Config, ConfigError, load_config
+from src.cutoff import cutoff
 from src.db import StopRule
+from src.export import export
+from src.features import features
 from src.fixture import build_fixture
 from src.ingest import ingest
+from src.loss import ecl
+from src.train import train
+from src.validate import validate
+from src.vintage import vintage
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -29,7 +36,16 @@ MILESTONES = {
 }
 # A milestone adds its stage here as name: function. The function takes the
 # config and returns row counts for the manifest.
-BUILT = {"ingest": ingest}
+BUILT = {
+    "ingest": ingest,
+    "vintage": vintage,
+    "features": features,
+    "train": train,
+    "validate": validate,
+    "ecl": ecl,
+    "cutoff": cutoff,
+    "export": export,
+}
 
 
 def _git_commit(root: Path) -> str | None:
@@ -81,7 +97,7 @@ def run(stage: str, sample: bool = False, root: Path = PROJECT_ROOT) -> int:
     elif not raw_file.is_file():
         print(
             f"Raw file not found: {raw_file}\n"
-            "Download it as START_HERE.md describes, or add --sample to use synthetic loans.",
+            "Download it as README.md describes, or add --sample to use synthetic loans.",
             file=sys.stderr,
         )
         _write_manifest(cfg, stage, "failed", row_counts)

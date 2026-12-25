@@ -1,22 +1,19 @@
 {
-  "time": "2026-12-25T11:24:01+00:00",
-  "git_commit": "f99a10939c91b7acbd0a97235c19468c51220f13",
-  "config_hash": "d2f52eb22c47a2b4351efb7f362c2326ccfc1c99a71070c3f8defda64e5454f0",
+  "time": "2026-12-25T14:31:06+00:00",
+  "git_commit": "ef44cfa2aa8ef270d376cd6c6971aaea83925e68",
+  "config_hash": "ecb1e76d05afc60d33077e6f803fee666fed7f7e42f012d809b1a68af2470f55",
   "data_source": "real",
-  "stage": "ingest",
+  "stage": "export",
   "status": "ok",
   "row_counts": {
-    "ingest": {
-      "rows_in": 2260701,
-      "removed_by_step": {
-        "1": 33,
-        "2": 650914,
-        "3": 69771,
-        "4": 1039158,
-        "5": 0,
-        "6": 6
-      },
-      "rows_out": 500819
+    "export": {
+      "dim_quarter": 15,
+      "dim_band": 5,
+      "dim_purpose": 11,
+      "fact_portfolio": 379,
+      "fact_vintage": 720,
+      "fact_cutoff": 34,
+      "fact_metrics": 56
     }
   }
 }

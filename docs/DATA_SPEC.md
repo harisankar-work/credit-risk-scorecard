@@ -45,9 +45,11 @@ Apply in this order and record the row count after each step.
 
 | Split | Issue months | Use |
 |---|---|---|
-| Train | Jan 2012 to Dec 2013 | Bins, model fitting, LGD, timing curve |
+| Train | Sep 2012 to Dec 2013 | Bins, model fitting, LGD, timing curve |
 | Tune | Jan 2014 to Jun 2014 | Feature choice, calibration, cut-off |
 | OOT | Jul 2014 to Sep 2015 | One final test |
+
+Train started in January 2012 in the first draft. M1 found that several credit bureau fields are almost empty for the first months, so it now starts in September 2012. Earlier loans stay in the vintage curves.
 
 This is a retrospective test. In real life, outcomes for 2013 loans would not have been known in 2014. State this limit in the validation note.
 

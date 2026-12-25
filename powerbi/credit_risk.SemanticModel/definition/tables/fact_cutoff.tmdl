@@ -1,0 +1,122 @@
+table fact_cutoff
+	lineageTag: f3f3527a-de10-5ae5-a3e4-fc4038e5e952
+
+	measure 'Loss avoided' = SELECTEDVALUE ( fact_cutoff[loss_reduction] )
+		formatString: 0.0%
+		lineageTag: 7f0058be-d0cf-56c8-8782-2a6f336ea4a7
+
+	measure 'Avoided at random' = SELECTEDVALUE ( fact_cutoff[random_loss_reduction] )
+		formatString: 0.0%
+		lineageTag: c3ef4912-4aa4-52bb-9501-0fe0f14c182c
+
+	measure Approved = SELECTEDVALUE ( fact_cutoff[approval_rate] )
+		formatString: 0.0%
+		lineageTag: 4902252d-7b73-5670-8bd5-4c21b46171b6
+
+	measure 'Default rate of approved' = SELECTEDVALUE ( fact_cutoff[default_rate] )
+		formatString: 0.0%
+		lineageTag: e945efea-4896-5160-9fa4-2941746abed2
+
+	measure 'Change in return' = SELECTEDVALUE ( fact_cutoff[return_change] )
+		formatString: 0.0%
+		lineageTag: a0a97b98-d369-58ac-a990-68418849e5e2
+
+	measure 'Declined loans earned' = SELECTEDVALUE ( fact_cutoff[declined_return] )
+		formatString: 0.0%
+		lineageTag: c34e0bd0-670e-52fe-a5c0-28197a7e20e0
+
+	measure 'Scorecard declines' = SUM ( fact_cutoff[loss_reduction] )
+		formatString: 0%
+		lineageTag: c35f5fa4-db0b-5660-bc87-60f9cb0cf844
+
+	measure 'Random declines' = SUM ( fact_cutoff[random_loss_reduction] )
+		formatString: 0%
+		lineageTag: e120057e-1282-5d62-86b9-171ec75318cb
+
+	measure '22% cut-off' = CALCULATE ( [Scorecard declines], KEEPFILTERS ( fact_cutoff[Cut-off] = "22%" ) )
+		formatString: 0%
+		lineageTag: 84998a17-66d6-5692-981f-d815e8f7ce29
+
+	column split
+		dataType: string
+		lineageTag: 8c674206-c785-5112-a64d-64fed6e3ceb6
+		summarizeBy: none
+		sourceColumn: split
+
+	column cutoff_pd
+		dataType: double
+		formatString: 0%
+		lineageTag: 9b07dc46-9de7-5172-a9c6-27c2eb190688
+		summarizeBy: none
+		sourceColumn: cutoff_pd
+
+	column approval_rate
+		dataType: double
+		formatString: 0%
+		lineageTag: f321a68e-4da3-5802-acf6-78e97089b319
+		summarizeBy: none
+		sourceColumn: approval_rate
+
+	column default_rate
+		dataType: double
+		lineageTag: efa28206-458f-5f54-b58b-6ed7dba67b2b
+		summarizeBy: none
+		sourceColumn: default_rate
+
+	column realised_loss
+		dataType: double
+		lineageTag: cefce03b-749e-562b-89c1-ce7dab6e9ea2
+		summarizeBy: none
+		sourceColumn: realised_loss
+
+	column net_return
+		dataType: double
+		lineageTag: c4237156-58e3-5b83-bc20-efe586313161
+		summarizeBy: none
+		sourceColumn: net_return
+
+	column random_loss
+		dataType: double
+		lineageTag: 6457b777-9c06-5eee-bdcf-f80f0d647dc2
+		summarizeBy: none
+		sourceColumn: random_loss
+
+	column loss_reduction
+		dataType: double
+		lineageTag: 4ef26fdc-0c62-5527-b5c6-82bdf0196671
+		summarizeBy: none
+		sourceColumn: loss_reduction
+
+	column random_loss_reduction
+		dataType: double
+		lineageTag: 65d322be-e38d-57e6-b9ad-361872a09c08
+		summarizeBy: none
+		sourceColumn: random_loss_reduction
+
+	column return_change
+		dataType: double
+		lineageTag: 9b7b8b4a-296f-5d4f-aa20-3cd3364d5451
+		summarizeBy: none
+		sourceColumn: return_change
+
+	column declined_return
+		dataType: double
+		lineageTag: 32946b66-5977-569f-9144-3d3d21156984
+		summarizeBy: none
+		sourceColumn: declined_return
+
+	column Cut-off = FORMAT ( fact_cutoff[cutoff_pd], "0%" )
+		dataType: string
+		lineageTag: 15ad5dc2-528e-53d9-b7fd-727881e49553
+		summarizeBy: none
+
+	partition fact_cutoff = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_cutoff.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"split", type text}, {"cutoff_pd", type number}, {"approval_rate", type number}, {"default_rate", type number}, {"realised_loss", type number}, {"net_return", type number}, {"random_loss", type number}, {"loss_reduction", type number}, {"random_loss_reduction", type number}, {"return_change", type number}, {"declined_return", type number}}, "en-US")
+				in
+				    Typed
+

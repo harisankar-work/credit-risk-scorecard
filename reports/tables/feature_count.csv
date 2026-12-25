@@ -1,0 +1,7 @@
+features,tune_auc,signs_ok,names
+13,0.6527006516902575,True,"fico_range_low, annual_inc, tot_cur_bal, total_bc_limit, dti, loan_to_income, mort_acc, acc_open_past_24mths, home_ownership, percent_bc_gt_75, mths_since_recent_inq, revol_util, credit_age_months"
+12,0.6525858955969249,True,"fico_range_low, annual_inc, tot_cur_bal, total_bc_limit, dti, loan_to_income, mort_acc, acc_open_past_24mths, home_ownership, percent_bc_gt_75, mths_since_recent_inq, revol_util"
+11,0.6521100815900448,True,"fico_range_low, annual_inc, tot_cur_bal, total_bc_limit, dti, loan_to_income, acc_open_past_24mths, home_ownership, percent_bc_gt_75, mths_since_recent_inq, revol_util"
+10,0.6520153451359548,True,"fico_range_low, annual_inc, tot_cur_bal, total_bc_limit, dti, loan_to_income, acc_open_past_24mths, home_ownership, percent_bc_gt_75, mths_since_recent_inq"
+9,0.6505730970991216,True,"fico_range_low, annual_inc, tot_cur_bal, total_bc_limit, dti, loan_to_income, acc_open_past_24mths, percent_bc_gt_75, mths_since_recent_inq"
+8,0.64901002513648,True,"fico_range_low, annual_inc, tot_cur_bal, dti, loan_to_income, acc_open_past_24mths, percent_bc_gt_75, mths_since_recent_inq"

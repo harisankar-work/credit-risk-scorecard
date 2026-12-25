@@ -1,0 +1,23 @@
+
+Number of loans = SUM ( fact_portfolio[loans] )
+
+Funded Amount = SUM ( fact_portfolio[funded_amount] )
+
+Default Rate = DIVIDE ( SUM ( fact_portfolio[defaults] ), [Number of loans] )
+
+Average PD = DIVIDE ( SUM ( fact_portfolio[sum_pd] ), [Number of loans] )
+
+Calibration Gap = [Average PD] - [Default Rate]
+
+Lifetime ECL = SUM ( fact_portfolio[ecl_life_base] )
+
+ECL Coverage = DIVIDE ( [Lifetime ECL], [Funded Amount] )
+
+Severe Stress Uplift =
+DIVIDE ( SUM ( fact_portfolio[ecl_life_severe] ) - [Lifetime ECL], [Lifetime ECL] )
+
+Realised Loss Rate = DIVIDE ( SUM ( fact_portfolio[realised_loss] ), [Funded Amount] )
+
+Vintage Default Rate =
+DIVIDE ( SUM ( fact_vintage[cumulative_defaults] ), SUM ( fact_vintage[cohort_loans] ) )
+

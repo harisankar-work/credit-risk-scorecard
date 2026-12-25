@@ -1,0 +1,16 @@
+relationship 67d4e77b-03d1-568c-84a9-57cae4d0bbba
+	fromColumn: fact_portfolio.quarter_key
+	toColumn: dim_quarter.quarter_key
+
+relationship 05acf6b6-b029-5d59-9584-e5d24bcff061
+	fromColumn: fact_portfolio.band_key
+	toColumn: dim_band.band_key
+
+relationship 807931d3-2e8a-5e3e-a7f9-eddc1ef8cefb
+	fromColumn: fact_portfolio.purpose_key
+	toColumn: dim_purpose.purpose_key
+
+relationship 7b1f1759-be57-5507-91f4-f18dd1baa458
+	fromColumn: fact_vintage.quarter_key
+	toColumn: dim_quarter.quarter_key
+

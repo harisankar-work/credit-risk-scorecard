@@ -1,0 +1,26 @@
+feature,iv,decision
+fico_range_low,0.11871502955802583,Kept
+annual_inc,0.10024606104534693,Kept
+tot_cur_bal,0.06062087925722012,Kept
+total_bc_limit,0.060428597015194624,Kept
+dti,0.046350409411582416,Kept
+loan_to_income,0.04603897410480051,Kept
+mort_acc,0.04601416942395164,Adds too little on tune
+acc_open_past_24mths,0.043615211325341845,Kept
+home_ownership,0.037898984241101025,Kept
+percent_bc_gt_75,0.03763908334360155,Kept
+bc_util,0.03329904222365627,Correlation 0.75 with percent_bc_gt_75
+mths_since_recent_inq,0.031841096139958086,Kept
+inq_last_6mths,0.02729730201096446,Correlation 0.78 with mths_since_recent_inq
+revol_util,0.025772433716088734,Adds too little on tune
+credit_age_months,0.021161650827740654,Adds too little on tune
+revol_bal,0.016484386451868588,IV 0.0165 is below 0.02
+purpose,0.01443038620470925,IV 0.0144 is below 0.02
+emp_length,0.014260066612463759,IV 0.0143 is below 0.02
+total_acc,0.012732385295724727,IV 0.0127 is below 0.02
+loan_amnt,0.00887344515512883,IV 0.0089 is below 0.02
+verification_status,0.0018634930519662927,IV 0.0019 is below 0.02
+mths_since_last_delinq,0.0006986208053957127,IV 0.0007 is below 0.02
+open_acc,0.00014045404332510916,IV 0.0001 is below 0.02
+delinq_2yrs,0.00011406207115312259,IV 0.0001 is below 0.02
+pub_rec,0.0,IV 0.0000 is below 0.02

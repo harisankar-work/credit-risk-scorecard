@@ -1,0 +1,26 @@
+table dim_purpose
+	lineageTag: 7d180e73-ab89-530b-9a1a-e02d9b200e62
+
+	column purpose_key
+		dataType: string
+		isHidden
+		lineageTag: dd82493d-1704-52e5-812a-a0f851cddcea
+		summarizeBy: none
+		sourceColumn: purpose_key
+
+	column purpose_label
+		dataType: string
+		lineageTag: 906448a4-67fa-59c2-b1d3-00a6efa3615e
+		summarizeBy: none
+		sourceColumn: purpose_label
+
+	partition dim_purpose = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_purpose.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"purpose_key", type text}, {"purpose_label", type text}}, "en-US")
+				in
+				    Typed
+

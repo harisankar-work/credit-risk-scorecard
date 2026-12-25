@@ -11,3 +11,6 @@ sample/
 *.duckdb
 *.duckdb.wal
 *.parquet
+
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

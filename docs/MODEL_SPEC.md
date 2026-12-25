@@ -76,7 +76,7 @@ No target AUC is set in advance. Above 0.80 triggers a leakage check.
 1. Remove the strongest feature and refit. How far does AUC fall?
 2. Refit on 2013 loans only. Do coefficients keep their signs?
 3. Reduce every applicant's income by 10%. How do PDs move?
-4. Shuffle the train target. OOT AUC should be close to 0.50.
+4. Shuffle the train target 40 times. The average OOT AUC should be close to 0.50. One shuffle can land far from 0.50 by chance.
 
 ### Findings scale
 

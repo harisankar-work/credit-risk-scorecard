@@ -1,0 +1,6 @@
+/// Folder that holds the exported CSV files. Change it if the project is elsewhere.
+expression DataFolder = "C:\dev\credit-risk-scorecard\reports\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 47880d0b-c427-511b-8682-0b0c2aba06da
+
+	annotation PBI_ResultType = Text
+

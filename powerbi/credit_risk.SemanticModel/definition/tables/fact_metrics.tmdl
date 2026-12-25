@@ -1,0 +1,81 @@
+table fact_metrics
+	lineageTag: ed64eed4-f35c-5815-86ba-36c99e4d2015
+
+	measure AUC = CALCULATE ( SELECTEDVALUE ( fact_metrics[value] ), fact_metrics[metric] = "auc" )
+		formatString: 0.000
+		lineageTag: c93aa14e-cc3b-54ca-83eb-983536247391
+
+	measure 'AUC low' = CALCULATE ( SELECTEDVALUE ( fact_metrics[ci_low] ), fact_metrics[metric] = "auc" )
+		formatString: 0.000
+		lineageTag: 9d670b1d-0580-597b-a21e-1a2cbaff1441
+
+	measure 'AUC high' = CALCULATE ( SELECTEDVALUE ( fact_metrics[ci_high] ), fact_metrics[metric] = "auc" )
+		formatString: 0.000
+		lineageTag: f5e026ab-e807-5d15-96ea-38d12aebaf7e
+
+	measure KS = CALCULATE ( SELECTEDVALUE ( fact_metrics[value] ), fact_metrics[metric] = "ks" )
+		formatString: 0.000
+		lineageTag: 8c3ffdea-4894-5d9c-a427-14915eb6a34a
+
+	measure 'AUC Scorecard' = CALCULATE ( [AUC], fact_metrics[model] = "Scorecard" )
+		formatString: 0.000
+		lineageTag: c67fa090-16ad-5c9b-92bd-75347df9aa05
+
+	measure 'AUC Grade' = CALCULATE ( [AUC], fact_metrics[model] = "Grade only" )
+		formatString: 0.000
+		lineageTag: ab05efb7-d367-5638-bde2-64cde546614e
+
+	measure 'AUC Sub-grade' = CALCULATE ( [AUC], fact_metrics[model] = "Sub-grade only" )
+		formatString: 0.000
+		lineageTag: 1c79a244-f372-5d6f-bedd-e77a2cbbc363
+
+	measure 'AUC XGBoost' = CALCULATE ( [AUC], fact_metrics[model] = "XGBoost" )
+		formatString: 0.000
+		lineageTag: 1d0b44f7-b4a6-5a72-b58d-28828b399143
+
+	column split
+		dataType: string
+		lineageTag: c1cd0420-4824-5dd7-bb74-ea46fa97ea99
+		summarizeBy: none
+		sourceColumn: split
+
+	column model
+		dataType: string
+		lineageTag: 1384c597-4ce6-5c2b-bfc0-97cc2fbdb66a
+		summarizeBy: none
+		sourceColumn: model
+
+	column metric
+		dataType: string
+		lineageTag: 92cefb8b-3a91-5369-aeaa-e51e5cea6d27
+		summarizeBy: none
+		sourceColumn: metric
+
+	column value
+		dataType: double
+		lineageTag: f733b2ca-6405-5c50-84d3-4c807f569fbb
+		summarizeBy: none
+		sourceColumn: value
+
+	column ci_low
+		dataType: double
+		lineageTag: c2ea0f3c-1e31-5199-b88b-7021bedf1e8d
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		lineageTag: 68e71353-b635-557e-ab85-b190cf9c5ed3
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	partition fact_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"split", type text}, {"model", type text}, {"metric", type text}, {"value", type number}, {"ci_low", type number}, {"ci_high", type number}}, "en-US")
+				in
+				    Typed
+

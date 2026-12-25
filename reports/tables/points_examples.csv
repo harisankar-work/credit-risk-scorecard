@@ -1,0 +1,43 @@
+applicant,feature,bin,points
+Riskiest,(starting points),,538.0122088143148
+Riskiest,fico_range_low,<= 670,-11.133302092893056
+Riskiest,annual_inc,<= 27000,-13.597007781538622
+Riskiest,tot_cur_bal,Missing,-13.81857885831465
+Riskiest,total_bc_limit,<= 2500,-7.88345663221102
+Riskiest,dti,> 25.66,-8.42312218459515
+Riskiest,loan_to_income,> 0.318182,-15.42185862402501
+Riskiest,acc_open_past_24mths,> 7,-20.1480540902353
+Riskiest,home_ownership,"RENT, (rare)",-4.443008647286801
+Riskiest,percent_bc_gt_75,> 75,-5.42101246516382
+Riskiest,mths_since_recent_inq,<= 1,-14.54047948448586
+Riskiest,Total,,423.1823279535656
+Riskiest,Score from PD,,423.18232795356545
+Riskiest,PD,,0.5170644942979762
+Middle,(starting points),,538.0122088143148
+Middle,fico_range_low,680 to 695,-1.9108747022815713
+Middle,annual_inc,36000 to 46000,-6.311802493861495
+Middle,tot_cur_bal,28590 to 85322,-2.390376633135178
+Middle,total_bc_limit,6300 to 13744,-2.4901452954412298
+Middle,dti,15.42 to 18.72,0.23720934760133788
+Middle,loan_to_income,0.233333 to 0.267857,-3.3703312669667365
+Middle,acc_open_past_24mths,3 to 5,-3.185286474609235
+Middle,home_ownership,OWN,-1.086217865690391
+Middle,percent_bc_gt_75,42.9 to 50,0.4333169977387964
+Middle,mths_since_recent_inq,4 to 8,0.7666408094888015
+Middle,Total,,518.7043412371578
+Middle,Score from PD,,518.7043412371578
+Middle,PD,,0.1698083884306271
+Safest,(starting points),,538.0122088143148
+Safest,fico_range_low,> 715,23.133915011481232
+Safest,annual_inc,> 80000,11.345828528873719
+Safest,tot_cur_bal,> 223464,9.853589597399651
+Safest,total_bc_limit,> 29200,10.188981387698806
+Safest,dti,<= 6.96,8.890868889521352
+Safest,loan_to_income,<= 0.122449,11.04007022985226
+Safest,acc_open_past_24mths,<= 1,16.929221266799473
+Safest,home_ownership,MORTGAGE,4.614135628523128
+Safest,percent_bc_gt_75,<= 0,9.982758387884083
+Safest,mths_since_recent_inq,Missing,15.412087743634508
+Safest,Total,,659.4036654859832
+Safest,Score from PD,,659.4036654859829
+Safest,PD,,0.01754786465851284

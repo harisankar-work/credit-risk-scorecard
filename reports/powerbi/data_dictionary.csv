@@ -1,0 +1,46 @@
+table,column,meaning
+dim_quarter,quarter_key,"Issue quarter, such as 2014Q3"
+dim_quarter,quarter_label,Issue quarter for display
+dim_quarter,sort_order,Order for charts and slicers
+dim_quarter,split,"train, tune or oot (out of time). early is before train. part train means only some of the quarter's loans are in train"
+dim_band,band_key,Score band. 1 is the riskiest
+dim_band,band_label,Score band for display
+dim_band,min_score,Lowest score in the band. Blank for the riskiest band
+dim_band,max_score,The band's scores are below this. Blank for the safest band
+dim_band,sort_order,Order for charts and slicers
+dim_purpose,purpose_key,Loan purpose as recorded by LendingClub
+dim_purpose,purpose_label,Loan purpose for display
+fact_portfolio,quarter_key,"Issue quarter, such as 2014Q3"
+fact_portfolio,band_key,Score band. 1 is the riskiest
+fact_portfolio,purpose_key,Loan purpose as recorded by LendingClub
+fact_portfolio,loans,Number of loans
+fact_portfolio,funded_amount,"Amount lent, US dollars"
+fact_portfolio,defaults,Loans that defaulted within their life
+fact_portfolio,sum_pd,Sum of predicted lifetime PDs. Divide by loans for the average
+fact_portfolio,realised_loss,"Unpaid principal minus net recoveries, US dollars"
+fact_portfolio,ecl_12m_base,"Expected loss from defaults in months 1 to 12, base scenario"
+fact_portfolio,ecl_life_base,"Expected loss over 36 months, base scenario"
+fact_portfolio,ecl_life_mild,"Expected loss over 36 months, mild stress. Illustrative"
+fact_portfolio,ecl_life_severe,"Expected loss over 36 months, severe stress. Illustrative"
+fact_portfolio,ecl_life_weighted,Lifetime expected loss weighted across the three scenarios
+fact_vintage,quarter_key,"Issue quarter, such as 2014Q3"
+fact_vintage,months_on_book,Months since issue
+fact_vintage,cohort_loans,Loans issued in the quarter. Repeats on every month
+fact_vintage,cumulative_defaults,Loans that have defaulted by this month
+fact_cutoff,split,"train, tune or oot (out of time). early is before train. part train means only some of the quarter's loans are in train"
+fact_cutoff,cutoff_pd,Loans with a PD at or below this are approved
+fact_cutoff,approval_rate,Share of loans approved. LendingClub had already approved all of them
+fact_cutoff,default_rate,Default rate among approved loans
+fact_cutoff,realised_loss,"Unpaid principal minus net recoveries, US dollars"
+fact_cutoff,net_return,"Payments minus collection fees minus amount lent, before funding costs"
+fact_cutoff,random_loss,Loss if the same number of loans were declined at random
+fact_cutoff,loss_reduction,"Share of realised loss avoided, against approving every loan"
+fact_cutoff,random_loss_reduction,Share of loss avoided by declining the same number at random
+fact_cutoff,return_change,"Change in net return against approving every loan, before funding costs"
+fact_cutoff,declined_return,"Net return per dollar lent on the declined loans, before funding costs"
+fact_metrics,split,"train, tune or oot (out of time). early is before train. part train means only some of the quarter's loans are in train"
+fact_metrics,model,"Scorecard, Grade only, XGBoost, or a difference between two of them"
+fact_metrics,metric,"auc, gini, ks or brier"
+fact_metrics,value,Measured value
+fact_metrics,ci_low,Lower end of the 95% bootstrap interval
+fact_metrics,ci_high,Upper end of the 95% bootstrap interval
